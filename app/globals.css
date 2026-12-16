@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900;
+}
+
+/*
+ * Task row controls: on mouse devices, show actions on hover/focus to keep the
+ * list calm. On touch devices they stay visible, and the drag handle is hidden
+ * because HTML drag-and-drop doesn't work with touch (up/down buttons do).
+ */
+@media (hover: hover) and (pointer: fine) {
+  .task-actions {
+    opacity: 0;
+  }
+  .group:hover .task-actions,
+  .group:focus-within .task-actions {
+    opacity: 1;
+  }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .task-drag-handle {
+    display: none;
+  }
+}
+
+/* Visible keyboard focus everywhere, without a ring on mouse clicks. */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-indigo-500;
+}

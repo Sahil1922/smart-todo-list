@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smart-todo-list",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // GEMINI_API_KEY is a secret: set it with `npx wrangler secret put GEMINI_API_KEY`
+  // or in the Cloudflare dashboard. Never put it in this file.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
